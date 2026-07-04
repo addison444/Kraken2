@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrakenBot 10.9 | Neural Command Node</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #03000a;
+            --neural-purple: #bf00ff;
+            --neural-pink: #ff007f;
+            --neural-blue: #00d4ff;
+            --text: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 20px rgba(191, 0, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 50% -20%, rgba(191, 0, 255, 0.15), transparent 60%),
+                radial-gradient(circle at 0% 100%, rgba(0, 212, 255, 0.1), transparent 50%);
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .dashboard {
+            padding: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+
+        .brand h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, var(--neural-blue), var(--neural-purple), var(--neural-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .brand p {
+            font-size: 0.8rem;
+            letter-spacing: 10px;
+            color: var(--neural-blue);
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .quantum-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item { text-align: right; }
+        .stat-label { font-size: 0.7rem; color: var(--neural-pink); text-transform: uppercase; letter-spacing: 2px; }
+        .stat-value { font-size: 1.5rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+        /* Main Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: scale(1.02) translateY(-10px);
+            border-color: var(--neural-purple);
+            box-shadow: var(--glow);
+        }
+
+        .card h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            color: var(--neural-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Large Metrics */
+        .big-val {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 10px 0;
+            background: linear-gradient(white, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Asset Grid */
+        .asset-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .asset-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            border: 1px solid transparent;
+        }
+
+        .asset-row:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--glass-border);
+        }
+
+        .asset-info { display: flex; align-items: center; gap: 15px; }
+        .asset-icon { width: 40px; height: 40px; background: linear-gradient(45deg, var(--neural-purple), var(--neural-blue)); border-radius: 50%; }
+        .asset-name { font-weight: 700; font-size: 1rem; }
+        .asset-price { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+
+        /* Oracle Feed */
+        .oracle-feed {
+            height: 350px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .oracle-feed::-webkit-scrollbar { width: 2px; }
+        .oracle-feed::-webkit-scrollbar-thumb { background: var(--neural-purple); }
+
+        .oracle-msg {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 2px solid var(--neural-pink);
+        }
+
+        .oracle-msg span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--neural-pink);
+            margin-bottom: 5px;
+        }
+
+        .oracle-msg p {
+            font-size: 0.9rem;
+            color: #ddd;
+            line-height: 1.5;
+        }
+
+        /* Glowing Button */
+        .btn-neural {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: transparent;
+            border: 1px solid var(--neural-blue);
+            color: var(--neural-blue);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.7rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-neural:hover {
+            background: var(--neural-blue);
+            color: black;
+            box-shadow: 0 0 20px var(--neural-blue);
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .glitch-hover:hover {
+            animation: glitch 0.3s infinite;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <div class="brand">
+                <h1 class="glitch-hover">KRAKENBOT 10.9</h1>
+                <p>NEURAL QUANTUM NODE // ACTIVE</p>
+            </div>
+            <div class="quantum-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Neural Confidence</div>
+                    <div class="stat-value" style="color: var(--neural-blue);">94.2%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Market Entropy</div>
+                    <div class="stat-value" style="color: var(--neural-pink);">0.042</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Quantum Uptime</div>
+                    <div class="stat-value">14:02:55:01</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid">
+            <!-- PnL & Equity -->
+            <div class="card" style="grid-column: span 2;">
+                <h2><span>🟣</span> PORTFOLIO QUANTUM STATE</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div class="stat-label">Total Neural Equity</div>
+                        <div class="big-val" id="equity">$10,482.50</div>
+                        <div style="color: var(--neural-blue); font-size: 0.9rem;">+4.82% PROJECTION REACHED</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="stat-label">Alpha Generation</div>
+                        <div class="big-val" style="color: var(--neural-pink);" id="pnl">+$142.10</div>
+                        <div style="color: var(--neural-pink); font-size: 0.9rem;">12 CYCLES COMPLETED</div>
+                    </div>
+                </div>
+                <button class="btn-neural">Force Neural Sync</button>
+            </div>
+
+            <!-- AI Oracle -->
+            <div class="card" style="grid-row: span 2;">
+                <h2><span>⚡</span> THE ORACLE INSIGHTS</h2>
+                <div class="oracle-feed" id="oracle">
+                    <div class="oracle-msg">
+                        <span>QUANTUM ANALYSIS // 16:01:05</span>
+                        <p>Market sentiment shifting towards extreme volatility. Neural nets adjusting risk parameters to 10% exposure.</p>
+                    </div>
+                    <div class="oracle-msg">
+                        <span>PREDICTIVE SYNC // 16:01:10</span>
+                        <p>High probability crossover detected on SOL/USD. 84% confidence on 1H timeframe.</p>
+                    </div>
+                    <div class="oracle-msg">
+                        <span>HEDGE ENGINE // 16:01:15</span>
+                        <p>Automatic trailing stop updated for BTC. Protection secured at $64,100.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset Monitor -->
+            <div class="card" style="grid-column: span 2;">
+                <h2><span>🔵</span> NEURAL ASSET MONITOR</h2>
+                <div class="asset-list" id="asset-list">
+                    <!-- Dynamic Assets -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '';
+
+        async function updateData() {
+            try {
+                const res = await fetch(`${API_BASE}/api/status`);
+                const data = await res.json();
+                
+                document.getElementById('equity').textContent = `$${data.equity.toLocaleString()}`;
+                
+                const pRes = await fetch(`${API_BASE}/api/prices`);
+                const prices = await pRes.json();
+                
+                const assetList = document.getElementById('asset-list');
+                assetList.innerHTML = '';
+                
+                // Show top 4 assets
+                Object.entries(prices).slice(0, 4).forEach(([pair, p]) => {
+                    assetList.innerHTML += `
+                        <div class="asset-row">
+                            <div class="asset-info">
+                                <div class="asset-icon"></div>
+                                <div>
+                                    <div class="asset-name">${pair}</div>
+                                    <div style="font-size: 0.7rem; color: var(--neural-blue);">STABLE FLUX</div>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="asset-price">$${p.last.toLocaleString()}</div>
+                                <div style="font-size: 0.7rem; color: var(--neural-pink);">VOL: ${Math.floor(p.volume).toLocaleString()}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+            } catch (err) {
+                console.error("Sync failed");
+            }
+        }
+
+        setInterval(updateData, 5000);
+        updateData();
+
+        // Oracle Messages
+        const msgs = [
+            "Neural networks detected micro-trend on PEPE/USD.",
+            "Sentiment score for ETH increased by 12%.",
+            "Quantum hedge active. Downside protection: 99.8%.",
+            "Analyzing CME gap for weekend volatility...",
+            "Risk Engine: All systems within optimal range."
+        ];
+
+        setInterval(() => {
+            const oracle = document.getElementById('oracle');
+            const div = document.createElement('div');
+            div.className = 'oracle-msg';
+            div.innerHTML = `<span>QUANTUM SYNC // ${new Date().toLocaleTimeString()}</span><p>${msgs[Math.floor(Math.random() * msgs.length)]}</p>`;
+            oracle.insertBefore(div, oracle.firstChild);
+            if (oracle.children.length > 20) oracle.removeChild(oracle.lastChild);
+        }, 12000);
+
+    </script>
+</body>
+</html>

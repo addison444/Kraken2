@@ -1,0 +1,31 @@
+==================================================
+🐙 KRAKENBOT — Test de Conexión
+==================================================
+
+[1] Probando conexión al servidor de Kraken...
+✅ Conexión al servidor OK
+
+[2] Obteniendo balance...
+✅ Balance obtenido:
+   ZUSD: 2000.0
+
+[3] Obteniendo precios actuales...
+public call frequency exceeded (seconds=0.208999) 
+ sleeping for 5 seconds
+   XXBTZUSD: $61,597.10 (Vol: 3,089)
+public call frequency exceeded (seconds=0.062667) 
+ sleeping for 5 seconds
+   XETHZUSD: $1,640.57 (Vol: 43,768)
+public call frequency exceeded (seconds=0.023077) 
+ sleeping for 5 seconds
+   SOLUSD: $64.78 (Vol: 316,258)
+
+[4] Obteniendo datos OHLC (BTC 1min)...
+✅ 721 velas obtenidas
+   Última vela: Close=$61,606.10
+
+[5] Modo: 📝 PAPER TRADING (simulación)
+
+==================================================
+✅ Test completado. El bot está listo para operar.
+==================================================

@@ -1,0 +1,11 @@
+--- Testing get_server_time ---
+(Timestamp('2026-06-09 17:46:16+0000', tz='UTC'), 1781027176)
+--- Testing get_account_balance ---
+attempt: 000 | ['EGeneral:Permission denied']
+attempt: 001 | ['EGeneral:Permission denied']
+attempt: 002 | ['EGeneral:Permission denied']
+attempt: 003 | ['EGeneral:Permission denied']
+attempt: 004 | ['EGeneral:Permission denied']
+attempt: 005 | ['EGeneral:Permission denied']
+attempt: 006 | ['EGeneral:Permission denied']
+attempt: 007 | ['EGeneral:Permission denied']

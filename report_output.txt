@@ -1,0 +1,75 @@
+==================================================
+🐙 KRAKENBOT — REPORTE DE ESTADO
+==================================================
+
+[1] BALANCE DE LA CUENTA
+   ZUSD: 2000.0
+   Equity Total (USD): $2,000.00
+
+[2] PRECIOS ACTUALES
+   XXBTZUSD: $61,742.4000 (24h Vol: 3,090)
+public call frequency exceeded (seconds=0.132021) 
+ sleeping for 5 seconds
+   XETHZUSD: $1,646.5200 (24h Vol: 43,843)
+public call frequency exceeded (seconds=0.110077) 
+ sleeping for 5 seconds
+   SOLUSD: $65.0200 (24h Vol: 313,519)
+public call frequency exceeded (seconds=0.022213) 
+ sleeping for 5 seconds
+   XDGUSD: $0.0852 (24h Vol: 54,931,425)
+public call frequency exceeded (seconds=0.031032) 
+ sleeping for 5 seconds
+   LINKUSD: $7.8345 (24h Vol: 242,422)
+public call frequency exceeded (seconds=0.095664) 
+ sleeping for 5 seconds
+   SUIUSD: $0.7550 (24h Vol: 4,899,409)
+public call frequency exceeded (seconds=0.036658) 
+ sleeping for 5 seconds
+   PEPEUSD: $0.0000 (24h Vol: 494,944,992,037)
+public call frequency exceeded (seconds=0.052263) 
+ sleeping for 5 seconds
+   RENDERUSD: $1.6280 (24h Vol: 307,233)
+public call frequency exceeded (seconds=0.100194) 
+ sleeping for 5 seconds
+   TAOUSD: $210.0119 (24h Vol: 15,163)
+public call frequency exceeded (seconds=0.128575) 
+ sleeping for 5 seconds
+   ADAUSD: $0.1657 (24h Vol: 45,224,583)
+public call frequency exceeded (seconds=0.123882) 
+ sleeping for 5 seconds
+   XRPUSD: $1.1445 (24h Vol: 24,621,889)
+public call frequency exceeded (seconds=0.026688) 
+ sleeping for 5 seconds
+   DOTUSD: $0.9541 (24h Vol: 244,684)
+public call frequency exceeded (seconds=0.033493) 
+ sleeping for 5 seconds
+   AVAXUSD: $6.6240 (24h Vol: 184,296)
+public call frequency exceeded (seconds=0.138) 
+ sleeping for 5 seconds
+   SHIBUSD: $0.0000 (24h Vol: 125,626,186,693)
+public call frequency exceeded (seconds=0.037872) 
+ sleeping for 5 seconds
+   LTCUSD: $42.9100 (24h Vol: 48,243)
+public call frequency exceeded (seconds=0.10145) 
+ sleeping for 5 seconds
+   NEARUSD: $2.1067 (24h Vol: 3,819,124)
+public call frequency exceeded (seconds=0.105625) 
+ sleeping for 5 seconds
+   UNIUSD: $2.4930 (24h Vol: 292,221)
+public call frequency exceeded (seconds=0.101793) 
+ sleeping for 5 seconds
+   FETUSD: $0.2030 (24h Vol: 3,720,746)
+public call frequency exceeded (seconds=0.097303) 
+ sleeping for 5 seconds
+   FILUSD: $0.7660 (24h Vol: 363,928)
+public call frequency exceeded (seconds=0.040263) 
+ sleeping for 5 seconds
+   APTUSD: $0.6579 (24h Vol: 446,428)
+
+[3] POSICIONES ABIERTAS (Paper)
+   No hay posiciones abiertas.
+
+[4] ÚLTIMAS ÓRDENES (Paper)
+   No hay órdenes registradas.
+
+==================================================

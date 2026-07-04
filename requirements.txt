@@ -1,0 +1,10 @@
+krakenex
+pykrakenapi
+pandas
+pandas-ta
+numpy
+scikit-learn
+flask
+flask-cors
+pytz
+requests

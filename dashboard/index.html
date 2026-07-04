@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrakenBot | Trading Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7b2ff7;
+            --secondary: #5643fa;
+            --accent: #c084fc;
+            --bg: #0a0a14;
+            --glass: rgba(123, 47, 247, 0.06);
+            --glass-border: rgba(123, 47, 247, 0.15);
+            --success: #00ff88;
+            --danger: #ff4b5c;
+            --warning: #ffb347;
+            --text: #e0e0f0;
+            --text-dim: rgba(224, 224, 240, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 15% 25%, rgba(123, 47, 247, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(86, 67, 250, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.03) 0%, transparent 60%);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            font-weight: 300;
+            opacity: 0.6;
+        }
+
+        .status-badge {
+            background: var(--glass);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        .pulse.paper {
+            background: var(--warning);
+            box-shadow: 0 0 12px var(--warning);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 1.8rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .positive { color: var(--success); }
+        .negative { color: var(--danger); }
+
+        .section-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 1.2rem;
+            background: rgba(123, 47, 247, 0.05);
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+        }
+
+        tr:hover td {
+            background: rgba(123, 47, 247, 0.03);
+        }
+
+        .symbol-tag {
+            background: rgba(123, 47, 247, 0.15);
+            color: var(--accent);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .prices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .price-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .price-card:hover {
+            border-color: var(--primary);
+        }
+
+        .price-pair {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 0.3rem;
+        }
+
+        .price-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🐙</span>
+                <h1>KRAKENBOT <span>| CRYPTO TRADING</span></h1>
+            </div>
+            <div class="status-badge">
+                <div class="pulse paper" id="pulse-dot"></div>
+                <span id="mode-label">PAPER MODE</span>
+            </div>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-label">Total Equity</div>
+                <div class="card-value" id="equity">$0.00</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Available USD</div>
+                <div class="card-value" id="buying_power">$0.00</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Active Positions</div>
+                <div class="card-value" id="position_count">0</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📊 Live Prices</h2>
+            <div class="prices-grid" id="prices-grid">
+                <!-- Prices loaded dynamically -->
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📈 Active Positions</h2>
+            <table id="positions-table">
+                <thead>
+                    <tr>
+                        <th>Pair</th>
+                        <th>Qty</th>
+                        <th>Entry Price</th>
+                        <th>Current Price</th>
+                        <th>PnL (%)</th>
+                        <th>PnL ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="positions-body">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔄 Recent Orders</h2>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pair</th>
+                        <th>Side</th>
+                        <th>Type</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5002';
+
+        async function updateDashboard() {
+            try {
+                // Status
+                const res = await fetch(`${API_BASE}/api/status`);
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+
+                document.getElementById('equity').textContent = `$${parseFloat(data.equity).toLocaleString()}`;
+                document.getElementById('buying_power').textContent = `$${parseFloat(data.buying_power).toLocaleString()}`;
+                document.getElementById('position_count').textContent = data.positions.length;
+
+                // Mode
+                const modeLabel = document.getElementById('mode-label');
+                const pulseDot = document.getElementById('pulse-dot');
+                if (data.mode === 'LIVE') {
+                    modeLabel.textContent = 'LIVE TRADING';
+                    pulseDot.classList.remove('paper');
+                } else {
+                    modeLabel.textContent = 'PAPER MODE';
+                    pulseDot.classList.add('paper');
+                }
+
+                // Positions
+                const posBody = document.getElementById('positions-body');
+                posBody.innerHTML = '';
+                if (data.positions.length === 0) {
+                    posBody.innerHTML = '<tr><td colspan="6" class="empty-state">No hay posiciones abiertas</td></tr>';
+                } else {
+                    data.positions.forEach(p => {
+                        const plpc = parseFloat(p.unrealized_plpc) * 100;
+                        posBody.innerHTML += `
+                            <tr>
+                                <td><span class="symbol-tag">${p.symbol}</span></td>
+                                <td>${parseFloat(p.qty).toFixed(6)}</td>
+                                <td>$${parseFloat(p.avg_price).toLocaleString()}</td>
+                                <td>$${parseFloat(p.current_price).toLocaleString()}</td>
+                                <td class="${plpc >= 0 ? 'positive' : 'negative'}">${plpc.toFixed(2)}%</td>
+                                <td class="${parseFloat(p.unrealized_pl) >= 0 ? 'positive' : 'negative'}">$${parseFloat(p.unrealized_pl).toFixed(2)}</td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                // Orders
+                const ordRes = await fetch(`${API_BASE}/api/orders`);
+                const orders = await ordRes.json();
+                const ordBody = document.getElementById('orders-body');
+                ordBody.innerHTML = '';
+                if (orders.length === 0) {
+                    ordBody.innerHTML = '<tr><td colspan="7" class="empty-state">No hay órdenes recientes</td></tr>';
+                } else {
+                    orders.forEach(o => {
+                        ordBody.innerHTML += `
+                            <tr>
+                                <td style="color: var(--text-dim); font-size: 0.75rem">${o.id}</td>
+                                <td><span class="symbol-tag">${o.symbol}</span></td>
+                                <td style="color: ${o.side === 'buy' ? 'var(--success)' : 'var(--danger)'}">${o.side.toUpperCase()}</td>
+                                <td>${o.type}</td>
+                                <td>${o.qty}</td>
+                                <td>$${parseFloat(o.price).toLocaleString()}</td>
+                                <td>${o.status}</td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                // Prices
+                const pricesRes = await fetch(`${API_BASE}/api/prices`);
+                const prices = await pricesRes.json();
+                const pricesGrid = document.getElementById('prices-grid');
+                pricesGrid.innerHTML = '';
+                for (const [pair, data] of Object.entries(prices)) {
+                    pricesGrid.innerHTML += `
+                        <div class="price-card">
+                            <div class="price-pair">${pair}</div>
+                            <div class="price-value">$${parseFloat(data.last).toLocaleString()}</div>
+                        </div>
+                    `;
+                }
+
+            } catch (err) {
+                console.error("Dashboard update failed:", err);
+            }
+        }
+
+        setInterval(updateDashboard, 5000);
+        updateDashboard();
+    </script>
+</body>
+</html>
